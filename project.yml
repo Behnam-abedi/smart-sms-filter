@@ -18,6 +18,9 @@ targets:
     platform: iOS
     sources:
       - path: SmartSMSFilter
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smartsmsfilter.SmartSMSFilter
     entitlements:
       path: SmartSMSFilter/SmartSMSFilter.entitlements
       properties:
@@ -27,6 +30,7 @@ targets:
       path: SmartSMSFilter/Info.plist
       properties:
         CFBundleDisplayName: "Smart SMS Filter"
+        UIRequiresFullScreen: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -38,6 +42,9 @@ targets:
     platform: iOS
     sources:
       - path: MessageFilterExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smartsmsfilter.SmartSMSFilter.MessageFilterExtension
     entitlements:
       path: MessageFilterExtension/MessageFilterExtension.entitlements
       properties:
