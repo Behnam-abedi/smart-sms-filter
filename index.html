@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نصب فیلتر هوشمند پیامک در SideStore</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #111; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; padding: 20px; }
+    .card { background: #1c1c1e; padding: 24px; border-radius: 18px; max-width: 380px; width: 100%; }
+    .btn { display: block; background: #0a84ff; color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: bold; margin-top: 16px; }
+    .note { font-size: 13px; color: #aaa; margin-top: 14px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Smart SMS Filter</h2>
+    <p>در حال انتقال خودکار به برنامه SideStore...</p>
+    <a id="installBtn" class="btn" href="#">افزودن خودکار به SideStore</a>
+    <p class="note">نکته مهم: هنگام نصب در SideStore حتماً گزینه <b>Keep App Extensions</b> را انتخاب کنید.</p>
+  </div>
+
+  <script>
+    const repoUrl = "https://raw.githubusercontent.com/Behnam-abedi/smart-sms-filter/main/source.json";
+    const deepLink = "sidestore://source?url=" + encodeURIComponent(repoUrl);
+    document.getElementById("installBtn").href = deepLink;
+    window.location.href = deepLink;
+  </script>
+</body>
+</html>

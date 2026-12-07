@@ -1,0 +1,56 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build iOS App & Message Filter Extension (Unsigned)
+        run: |
+          xcodebuild clean build \
+            -project SmartSMSFilter.xcodeproj \
+            -scheme SmartSMSFilter \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package into IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/SmartSMSFilter.app Payload/
+          zip -qry SmartSMSFilter.ipa Payload
+          rm -rf Payload
+
+      - name: Upload IPA as Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartSMSFilter-IPA
+          path: SmartSMSFilter.ipa
+
+      - name: Publish GitHub Release (on Tag Push)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SmartSMSFilter.ipa

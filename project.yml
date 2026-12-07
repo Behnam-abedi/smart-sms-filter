@@ -1,0 +1,52 @@
+name: SmartSMSFilter
+options:
+  bundleIdPrefix: com.smartsmsfilter
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  SmartSMSFilter:
+    type: application
+    platform: iOS
+    sources:
+      - path: SmartSMSFilter
+    entitlements:
+      path: SmartSMSFilter/SmartSMSFilter.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.smartsmsfilter.app
+    info:
+      path: SmartSMSFilter/Info.plist
+      properties:
+        CFBundleDisplayName: "Smart SMS Filter"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    dependencies:
+      - target: MessageFilterExtension
+
+  MessageFilterExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MessageFilterExtension
+    entitlements:
+      path: MessageFilterExtension/MessageFilterExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.smartsmsfilter.app
+    info:
+      path: MessageFilterExtension/Info.plist
+      properties:
+        CFBundleDisplayName: "Smart SMS Filter"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.identitylookup.message-filter
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessageFilterExtension

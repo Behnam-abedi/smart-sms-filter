@@ -1,0 +1,30 @@
+{
+  "name": "Smart SMS Filter Repo",
+  "identifier": "com.smartsmsfilter.repo",
+  "sourceURL": "https://raw.githubusercontent.com/Behnam-abedi/smart-sms-filter/main/source.json",
+  "apps": [
+    {
+      "name": "Smart SMS Filter",
+      "bundleIdentifier": "com.smartsmsfilter.SmartSMSFilter",
+      "developerName": "Behnam",
+      "subtitle": "فیلتر هوشمند و آفلاین پیامک‌های تبلیغاتی",
+      "version": "1.0.0",
+      "versionDate": "2026-12-07",
+      "versionDescription": "نسخه اولیه با موتور امتیازدهی ۹ لایه‌ای و تشخیص خودکار کدهای ورود و بانک",
+      "downloadURL": "https://github.com/Behnam-abedi/smart-sms-filter/releases/latest/download/SmartSMSFilter.ipa",
+      "localizedDescription": "👈 پس از نصب، دکمه OPEN را در همین صفحه بزنید و داخل برنامه روی «فعال‌سازی در تنظیمات» کلیک کنید.\n\n⚠️ نکته مهم موقع نصب: حتماً گزینه Keep App Extensions را انتخاب کنید.\n\nمسدودسازی خودکار پیامک‌های تبلیغاتی فارسی بدون نیاز به تغییر دستی صدای پیامک‌ها و کاملاً آفلاین.",
+      "iconURL": "https://raw.githubusercontent.com/Behnam-abedi/smart-sms-filter/main/icon.png",
+      "tintColor": "#007AFF",
+      "size": 2500000,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "localizedDescription": "نسخه اولیه با موتور امتیازدهی ۹ لایه‌ای",
+          "downloadURL": "https://github.com/Behnam-abedi/smart-sms-filter/releases/latest/download/SmartSMSFilter.ipa",
+          "size": 2500000
+        }
+      ]
+    }
+  ]
+}
